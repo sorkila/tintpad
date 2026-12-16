@@ -5,10 +5,12 @@ enum MenuBarIcon {
     /// The app icon as a template glyph: the glass capsule (outlined, its lit
     /// core solid) above the pad. The menu bar tints it like every native
     /// status item, so it never reads as a sticker next to the system's icons.
-    static let plain = make(pendingUpdate: false)
+    /// Main-actor bound: NSImage isn't Sendable on the macOS 15 SDK, and only
+    /// the menu bar label (main actor) reads these.
+    @MainActor static let plain = make(pendingUpdate: false)
     /// The glyph with a small dot, while an update waits in the menu. Still a
     /// template, the product's one signal stays monochrome.
-    static let pendingUpdate = make(pendingUpdate: true)
+    @MainActor static let pendingUpdate = make(pendingUpdate: true)
 
     /// Hidden means hidden, except while an update waits: the dot on the icon
     /// is where a scheduled update says so (see `UpdaterController`), so the
